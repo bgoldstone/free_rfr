@@ -1,6 +1,5 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 
 import '../../objects/osc_control.dart';
 
@@ -20,8 +19,6 @@ class FaderControlsState extends State<FaderControls> {
   int faderPage = 1;
   List<int> faderBanks = [];
   List<Fader> faders = [];
-  final Map<String, String> pageLocale = {"en": "Page", "de": "Seite"};
-  final String locale = Platform.localeName.split('_')[0];
 
   @override
   void initState() {
@@ -49,12 +46,12 @@ class FaderControlsState extends State<FaderControls> {
     //return grid of faders
     if (faders.length < 10) {
       return Center(
-        child: const Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Loading Faders...'),
-            SizedBox(height: 10),
-            CircularProgressIndicator(),
+            Text(AppLocalizations.of(context)!.loadingFaders),
+            const SizedBox(height: 10),
+            const CircularProgressIndicator(),
           ],
         ),
       );
@@ -76,7 +73,7 @@ class FaderControlsState extends State<FaderControls> {
               },
               icon: const Icon(Icons.arrow_back),
             ),
-            Text('Faders (${pageLocale[locale]} $faderPage)'),
+            Text(AppLocalizations.of(context)!.fadersPage(faderPage)),
             IconButton(
               onPressed: () {
                 setState(() {

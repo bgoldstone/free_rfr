@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:free_rfr/configurations/context.dart';
@@ -26,6 +27,8 @@ void main() {
     await tester.pumpWidget(ChangeNotifierProvider(
         create: (context) => freeRFRContext,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
               body: FreeRFR(
                   osc: osc, setCurrentConnection: setCurrentConnection)),
@@ -46,6 +49,8 @@ void main() {
 
     expect(bottomNavBarWidget.items.first.label, equals('Facepanel'));
     expect(bottomNavBarWidget.currentIndex, equals(0));
+    expect(bottomNavBarWidget.selectedLabelStyle?.fontSize, 12);
+    expect(bottomNavBarWidget.unselectedLabelStyle?.fontSize, 12);
     expect(bottomNavBarWidget.items[1].label, equals('Faders'));
     expect(find.byIcon(Symbols.instant_mix), findsOneWidget);
     expect(bottomNavBarWidget.items[2].label, equals('Channel Check'));

@@ -9,6 +9,7 @@ import 'package:free_rfr/pages/facepanels/controls/form.dart';
 import 'package:free_rfr/pages/facepanels/controls/image.dart';
 import 'package:free_rfr/pages/facepanels/controls/pan_tilt.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../mocks/MockOSC.dart';
@@ -24,6 +25,8 @@ void main() {
       ChangeNotifierProvider(
         create: (context) => ctx,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: Controls(osc: osc)),
         ),
       ),

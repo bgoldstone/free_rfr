@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/objects/parameters.dart';
@@ -93,6 +94,8 @@ Future<void> setUp(
     ChangeNotifierProvider(
       create: (context) => freeRFRContext,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: PanTiltControl(osc: mockOSC),
         ),

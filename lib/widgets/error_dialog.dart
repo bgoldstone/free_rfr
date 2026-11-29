@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 
 AlertDialog errorDialog(String msg, BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   return AlertDialog(
-    title: const Text('An error occured connecting to eos!'),
-    content: Text("Error has occured: $msg"),
+    title: Text(l10n.errorConnectingToEos),
+    content: Text(l10n.errorOccurred(msg)),
     actions: <Widget>[
       TextButton(
           onPressed: () {
-            Navigator.pop(context, 'OK');
+            Navigator.pop(context);
           },
-          child: const Text('OK')),
+          child: Text(l10n.ok)),
     ],
   );
 }

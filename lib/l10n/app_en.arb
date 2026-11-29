@@ -1,0 +1,219 @@
+{
+  "@@locale": "en",
+  "appTitle": "Free RFR",
+  "commandLine": "Command Line",
+  "ok": "OK",
+  "cancel": "Cancel",
+  "shutDownEosConsole": "Shut Down Eos Console",
+  "shutDownEosConsoleConfirm": "Are you sure you want to shut down your Eos Console?",
+  "shutDownMultiConsole": "Shut Down MultiConsole",
+  "facepanel": "Facepanel",
+  "faders": "Faders",
+  "channelCheck": "Channel Check",
+  "controls": "Controls",
+  "playback": "Playback",
+  "directSelects": "Direct Selects",
+  "keypad": "Keypad",
+  "clearCommandLine": "Clear Command Line",
+  "help": "Help",
+  "addConnection": "Add Connection",
+  "donate": "Donate",
+  "paypal": "Paypal",
+  "venmo": "Venmo",
+  "configureOscSettings": "Please Configure your Eos Console OSC Settings Like the image below:",
+  "consoleName": "Console Name",
+  "consoleIp": "Console IP",
+  "userId": "User ID",
+  "noConnections": "No Connections",
+  "connectionSubtitle": "Host: {host}\nUser ID: {userId}",
+  "@connectionSubtitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "userId": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionHostUserId": "Host: {host}\nUser ID: {userId}",
+  "@connectionHostUserId": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "userId": {
+        "type": "String"
+      }
+    }
+  },
+  "unableToSaveConnections": "Unable to save connections",
+  "donateMessage": "Like What I do? Please consider making a donation!",
+  "add": "Add",
+  "intensity": "Intensity",
+  "panTilt": "Pan/Tilt",
+  "focus": "Focus",
+  "colorPicker": "Color Picker",
+  "color": "Color",
+  "image": "Image",
+  "form": "Form",
+  "noControlsForChannel": "No {parameterType} Controls for this channel",
+  "@noControlsForChannel": {
+    "placeholders": {
+      "parameterType": {
+        "type": "String"
+      }
+    }
+  },
+  "cueList": "Cue List: {cueList}",
+  "@cueList": {
+    "placeholders": {
+      "cueList": {
+        "type": "String"
+      }
+    }
+  },
+  "previousCue": "Previous Cue",
+  "currentCue": "Current Cue",
+  "nextCue": "Next Cue",
+  "stopBack": "Stop/Back",
+  "go": "Go",
+  "modifyCue": "Modify Cue",
+  "newLabel": "New Label",
+  "channels": "Channels",
+  "groups": "Groups",
+  "macros": "Macros",
+  "presets": "Presets",
+  "intensityPalettes": "Intensity Palettes",
+  "focusPalettes": "Focus Palettes",
+  "colorPalettes": "Color Palettes",
+  "beamPalettes": "Beam Palettes",
+  "curves": "Curves",
+  "snapshots": "Snapshots",
+  "effects": "Effects",
+  "pixelMaps": "Pixel Maps",
+  "scenes": "Scenes",
+  "pageUp": "Page Up",
+  "pageDown": "Page Down",
+  "page": "Page: {page}",
+  "@page": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "editLabel": "Edit Label",
+  "enterNewLabel": "Enter new label",
+  "targets": "Targets",
+  "additionalKeys": "Additional Keys",
+  "loadingFaders": "Loading Faders...",
+  "fadersPage": "Faders (Page {page})",
+  "@fadersPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "goToCue": "Go To Cue",
+  "address": "Address",
+  "addr": "Addr",
+  "last": "Last",
+  "next": "Next",
+  "thru": "Thru",
+  "group": "Group",
+  "out": "Out",
+  "full": "Full",
+  "at": "At",
+  "clear": "Clear",
+  "enter": "Enter",
+  "part": "Part",
+  "cue": "Cue",
+  "record": "Record",
+  "preset": "Preset",
+  "sub": "Sub",
+  "delay": "Delay",
+  "delete": "Delete",
+  "copyTo": "Copy To",
+  "recallFrom": "Recall From",
+  "update": "Update",
+  "qOnlyTrack": "Q-Only/Track",
+  "save": "Save",
+  "mark": "Mark",
+  "sneak": "Sneak",
+  "remDim": "Rem Dim",
+  "selectManual": "Select Manual",
+  "selectLast": "Select Last",
+  "selectActive": "Select Active",
+  "home": "Home",
+  "level": "Level",
+  "time": "Time",
+  "live": "Live",
+  "blind": "Blind",
+  "undo": "Undo",
+  "check": "Check",
+  "intensityValue": "Intensity: {value}",
+  "@intensityValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noIntensityControlForChannel": "No Intensity Control for this channel",
+  "panValue": "Pan: {value}",
+  "@panValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tiltValue": "Tilt: {value}",
+  "@tiltValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "colorHome": "Color Home",
+  "max": "Max",
+  "min": "Min",
+  "plusTen": "+10",
+  "plusOne": "+1",
+  "minusOne": "-1",
+  "minusTen": "-10",
+  "errorConnectingToEos": "An error occured connecting to eos!",
+  "errorOccurred": "Error has occured: {msg}",
+  "@errorOccurred": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "directSelectObject": "{name}\n({number})",
+  "@directSelectObject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "parameterValue": "{name} [{value}]",
+  "@parameterValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

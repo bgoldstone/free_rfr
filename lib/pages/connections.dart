@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:free_rfr/configurations/context.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -74,21 +75,23 @@ class _ConnectionsState extends State<Connections> {
   void showConfigWriteError() {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to save connections')),
+      SnackBar(
+          content: Text(AppLocalizations.of(context)!.unableToSaveConnections)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Free RFR'),
+        title: Text(l10n.appTitle),
         actions: [
           donateButton(context),
           IconButton(
             icon: const Icon(Icons.help),
             onPressed: showHelpDialog,
-            tooltip: 'Help',
+            tooltip: l10n.help,
           )
         ],
       ),
@@ -96,7 +99,7 @@ class _ConnectionsState extends State<Connections> {
         onPressed: () {
           showDialog(context: context, builder: createConnection);
         },
-        tooltip: 'Add Connection',
+        tooltip: l10n.addConnection,
         backgroundColor: Colors.black,
         child: Icon(
           Icons.add,
@@ -117,7 +120,7 @@ class _ConnectionsState extends State<Connections> {
   void showHelpDialog() async {
     Image helpImage = Image.asset('assets/osc_config.png');
     AlertDialog helpDialog = AlertDialog(
-      title: const Text('Help'),
+      title: Text(AppLocalizations.of(context)!.help),
       content: Column(children: [
         const Text(
             "Please Configure your Eos Console OSC Settings Like the image below:"),
@@ -131,7 +134,7 @@ class _ConnectionsState extends State<Connections> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          child: const Text('OK'),
+          child: Text(AppLocalizations.of(context)!.ok),
         ),
       ],
     );
@@ -158,9 +161,10 @@ class _ConnectionsState extends State<Connections> {
                     child: Card(
                       child: ListTile(
                         title: Text(connections[index]['name']),
-                        subtitle: Text("""
-                            Host: ${connections[index]['ip']}
-                            User ID: ${connections[index]['userId']}"""),
+                        subtitle: Text(AppLocalizations.of(context)!
+                            .connectionSubtitle(
+                                connections[index]['ip'].toString(),
+                                connections[index]['userId'].toString())),
                         onTap: () async {
                           if (currentConnection != index) {
                             currentConnection = index;
@@ -186,7 +190,8 @@ class _ConnectionsState extends State<Connections> {
                   );
                 });
           } else {
-            return const Center(child: Text('No Connections'));
+            return Center(
+                child: Text(AppLocalizations.of(context)!.noConnections));
           }
         });
   }
@@ -197,7 +202,7 @@ class _ConnectionsState extends State<Connections> {
     int userId = 0;
 
     return AlertDialog(
-      title: const Text('Add Connection'),
+      title: Text(AppLocalizations.of(context)!.addConnection),
       content: Column(
         children: [
           Expanded(
@@ -249,7 +254,7 @@ class _ConnectionsState extends State<Connections> {
           onPressed: () {
             Navigator.of(context).pop();
           },
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.cancel),
         ),
         TextButton(
           onPressed: () {
@@ -260,7 +265,7 @@ class _ConnectionsState extends State<Connections> {
             });
             if (!saveConnections()) showConfigWriteError();
           },
-          child: const Text('Add'),
+          child: Text(AppLocalizations.of(context)!.add),
         )
       ],
     );
@@ -273,7 +278,7 @@ IconButton donateButton(BuildContext context) {
       showDialog(
           context: context,
           builder: (context) => AlertDialog(
-                title: const Text('Donate'),
+                title: Text(AppLocalizations.of(context)!.donate),
                 content: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -287,14 +292,14 @@ IconButton donateButton(BuildContext context) {
                         icon: const FaIcon(FontAwesomeIcons.paypal),
                         onPressed: () => launchUrl(
                             Uri.parse("https://paypal.me/BenjaminGoldstone")),
-                        tooltip: 'Paypal',
+                        tooltip: AppLocalizations.of(context)!.paypal,
                         iconSize: 100,
                         color: Colors.blue[900]),
                     IconButton(
                       icon: const FaIcon(FontAwesomeIcons.vimeo),
                       onPressed: () => launchUrl(
                           Uri.parse("https://www.venmo.com/bgoldstone")),
-                      tooltip: 'Venmo',
+                      tooltip: AppLocalizations.of(context)!.venmo,
                       iconSize: 100,
                       color: Colors.blue,
                     ),
@@ -302,12 +307,12 @@ IconButton donateButton(BuildContext context) {
                 ),
                 actions: [
                   TextButton(
-                      child: const Text('OK'),
+                      child: Text(AppLocalizations.of(context)!.ok),
                       onPressed: () => Navigator.of(context).pop())
                 ],
               ));
     },
     icon: const Icon(Icons.monetization_on),
-    tooltip: 'Donate',
+    tooltip: AppLocalizations.of(context)!.donate,
   );
 }

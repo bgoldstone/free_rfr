@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/pages/facepanels/targets.dart';
@@ -56,6 +57,8 @@ Future<void> setUp(WidgetTester tester, MockOSC mockOSC) async {
     ChangeNotifierProvider(
       create: (context) => FreeRFRContext(),
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Target(osc: mockOSC),
         ),

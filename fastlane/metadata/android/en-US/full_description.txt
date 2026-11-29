@@ -1,0 +1,7 @@
+free_rfr provides remotes and fader controls for ETC Eos-based lighting consoles.
+
+Connect to a console on the same network using TCP OSC on port 3032. The console must allow TCP OSC connections from the device running free_rfr.
+
+See the README for console setup steps and screenshots. The app needs no account and does not collect user data.
+
+This project is under active development and breaking changes are likely.

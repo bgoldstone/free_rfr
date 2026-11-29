@@ -4,6 +4,7 @@ import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/pages/direct_selects.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:osc/osc.dart';
 import 'package:provider/provider.dart';
@@ -59,6 +60,8 @@ void main() {
       ChangeNotifierProvider(
         create: (context) => ctx,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: DirectSelects(osc: osc)),
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:free_rfr/configurations/context.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/objects/parameters.dart';
 import 'package:free_rfr/widgets/button.dart';
@@ -39,7 +40,7 @@ class _IntensityControlState extends State<IntensityControl> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Button(
-                  "Full",
+                  AppLocalizations.of(context)!.full,
                   () {
                     widget.osc.setParameter('Intens', 100);
                     setState(() {
@@ -48,38 +49,38 @@ class _IntensityControlState extends State<IntensityControl> {
                   },
                 ),
                 Button(
-                  "75%",
+                  '75%',
                   () {
                     widget.osc.setParameter('Intens', 75);
                     setState(() {
-                      intens = 100;
+                      intens = 75;
                     });
                   },
                 ),
                 Button(
-                  "50%",
+                  '50%',
                   () {
                     widget.osc.setParameter('Intens', 50);
                     setState(() {
-                      intens = 100;
+                      intens = 50;
                     });
                   },
                 ),
                 Button(
-                  "25%",
+                  '25%',
                   () {
                     widget.osc.setParameter('Intens', 25);
                     setState(() {
-                      intens = 100;
+                      intens = 25;
                     });
                   },
                 ),
                 Button(
-                  "Out",
+                  AppLocalizations.of(context)!.out,
                   () {
                     widget.osc.setParameter('Intens', 0);
                     setState(() {
-                      intens = 100;
+                      intens = 0;
                     });
                   },
                 ),
@@ -88,7 +89,8 @@ class _IntensityControlState extends State<IntensityControl> {
           ),
           Column(
             children: [
-              Text("Intensity: ${intens.toStringAsFixed(2)}"),
+              Text(AppLocalizations.of(context)!
+                  .intensityValue(intens.toStringAsFixed(2))),
               SizedBox(
                 height: boxHeight,
                 child: RotatedBox(
@@ -123,9 +125,9 @@ class Empty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Text(
-        'No Intensity Control for this channel',
+        AppLocalizations.of(context)!.noIntensityControlForChannel,
         textAlign: TextAlign.center,
       ),
     );

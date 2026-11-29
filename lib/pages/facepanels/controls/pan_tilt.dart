@@ -164,7 +164,7 @@ class PanTiltControlState extends ControlWidget<PanTiltControl> {
                       //             widget.osc.updatePanTilt(x!, y!);
                       //           });
                       //         },
-                      //         child: const Text("Home")),
+                      //         child: Text(AppLocalizations.of(context)!.home)),
                       Center(
                           child: Text(
                         "Pan: ${x!.toStringAsFixed(2)}",
@@ -220,7 +220,7 @@ class PanTiltControlState extends ControlWidget<PanTiltControl> {
                     //         y = 0;
                     //         widget.osc.updatePanTilt(x!, y!);
                     //       },
-                    //       child: const Text("Home")),
+                    //       child: Text(AppLocalizations.of(context)!.home)),
                     Center(
                         child: Text(
                       "Tilt: ${(y! * -1).toStringAsFixed(2)}",

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:free_rfr/shortcuts.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 
 import 'mocks/MockOSC.dart';
 
@@ -132,6 +133,8 @@ void main() {
     late BuildContext context;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (builderContext) {
             context = builderContext;

@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/pages/facepanels/controls/color.dart';
 import 'package:free_rfr/pages/facepanels/controls/color_picker.dart';
 import 'package:free_rfr/pages/facepanels/controls/pan_tilt.dart';
+import 'package:free_rfr/widgets/bottom_nav_label_style.dart';
 import 'package:provider/provider.dart';
 
 import '../objects/parameters.dart';
@@ -59,50 +61,48 @@ class _ControlsState extends State<Controls> {
         osc: widget.osc,
       )
     ];
+    final labelStyle = bottomNavLabelStyle(context);
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         showSelectedLabels: true,
         showUnselectedLabels: true,
-        items: const [
+        selectedLabelStyle: labelStyle,
+        unselectedLabelStyle: labelStyle,
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.brightness_medium_rounded),
-            label: 'Intensity',
-            tooltip: 'Intensity',
+            icon: const Icon(Icons.brightness_medium_rounded),
+            label: AppLocalizations.of(context)!.intensity,
+            tooltip: AppLocalizations.of(context)!.intensity,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.pan_tool),
-            label: 'Pan/Tilt',
-            tooltip: 'Pan/Tilt',
+            icon: const Icon(Icons.pan_tool),
+            label: AppLocalizations.of(context)!.panTilt,
+            tooltip: AppLocalizations.of(context)!.panTilt,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.center_focus_strong),
-            label: 'Focus',
-            tooltip: 'Focus',
+            icon: const Icon(Icons.center_focus_strong),
+            label: AppLocalizations.of(context)!.focus,
+            tooltip: AppLocalizations.of(context)!.focus,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.colorize),
-            label: 'Color Picker',
-            tooltip: 'Color Picker',
+            icon: const Icon(Icons.colorize),
+            label: AppLocalizations.of(context)!.colorPicker,
+            tooltip: AppLocalizations.of(context)!.colorPicker,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.palette),
-            label: 'Color',
-            tooltip: 'Color',
-          ),
-          // BottomNavigationBarItem(
-          //   icon: Icon(Icons.crop),
-          //   label: 'Shutter',
-          //   tooltip: 'Shutter',
-          // ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.image),
-            label: 'Image',
-            tooltip: 'Image',
+            icon: const Icon(Icons.palette),
+            label: AppLocalizations.of(context)!.color,
+            tooltip: AppLocalizations.of(context)!.color,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.crop_free),
-            label: 'Form',
-            tooltip: 'Form',
+            icon: const Icon(Icons.image),
+            label: AppLocalizations.of(context)!.image,
+            tooltip: AppLocalizations.of(context)!.image,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.crop_free),
+            label: AppLocalizations.of(context)!.form,
+            tooltip: AppLocalizations.of(context)!.form,
           ),
         ],
         currentIndex: index,
