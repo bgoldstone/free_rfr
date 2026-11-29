@@ -14,7 +14,7 @@ void main() {
     final materialAppFinder = find.byType(MaterialApp);
     final materialAppWidget = tester.widget<MaterialApp>(materialAppFinder);
 
-    expect(materialAppWidget.title, equals('Free RFR'));
+    expect(materialAppWidget.onGenerateTitle, isNotNull);
     expect(materialAppWidget.theme?.brightness, equals(Brightness.light));
     expect(materialAppWidget.darkTheme?.brightness, equals(Brightness.dark));
     expect(materialAppWidget.scrollBehavior, isA<FreeRFRScrollBehavior>());

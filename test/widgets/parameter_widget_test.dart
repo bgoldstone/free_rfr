@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/objects/parameters.dart';
@@ -103,6 +104,8 @@ void main() {
 Future<void> setupParameterWidget(WidgetTester tester, MockOSC mockOSC,
     ParameterType type, FreeRFRContext freeRFRContext) async {
   await tester.pumpWidget(MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: ChangeNotifierProvider(
         create: (context) => freeRFRContext,
@@ -119,6 +122,8 @@ Future<void> setupParameterWidget(WidgetTester tester, MockOSC mockOSC,
 Future<void> setupParametersWidget(WidgetTester tester, MockOSC mockOSC,
     ParameterRole role, FreeRFRContext freeRFRContext) async {
   await tester.pumpWidget(MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: ChangeNotifierProvider(
         create: (context) => freeRFRContext,

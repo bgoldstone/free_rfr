@@ -4,6 +4,7 @@ import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/pages/cues.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 
@@ -50,6 +51,8 @@ void main() {
       ChangeNotifierProvider(
         create: (context) => ctx,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: Cues(osc: osc)),
         ),
       ),
@@ -115,7 +118,7 @@ void main() {
 
     expect(find.text('Modify Cue'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'New label');
-    await tester.tap(find.text('Ok'));
+    await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
 
     verify(() => osc.setLabel(3.0, 'New label')).called(1);

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/shortcuts.dart';
@@ -147,11 +148,11 @@ class _DirectSelectsState extends State<DirectSelects> {
                       },
                       icon: const Icon(Icons.arrow_upward),
                       iconSize: 75,
-                      tooltip: "Page Up",
+                      tooltip: AppLocalizations.of(context)!.pageUp,
                     ),
                     Container(
                       padding: const EdgeInsets.all(8.0),
-                      child: Text("Page: $page"),
+                      child: Text(AppLocalizations.of(context)!.page(page)),
                     ),
                     IconButton(
                       onPressed: () {
@@ -163,7 +164,7 @@ class _DirectSelectsState extends State<DirectSelects> {
                       },
                       icon: const Icon(Icons.arrow_downward),
                       iconSize: 75,
-                      tooltip: "Page Down",
+                      tooltip: AppLocalizations.of(context)!.pageDown,
                     ),
                   ],
                 ),
@@ -182,19 +183,20 @@ class _DirectSelectsState extends State<DirectSelects> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            title: const Text('Edit Label'),
+            title: Text(AppLocalizations.of(context)!.editLabel),
             content: TextField(
               onChanged: (value) {
                 text = value;
               },
-              decoration: const InputDecoration(hintText: "Enter new label"),
+              decoration: InputDecoration(
+                  hintText: AppLocalizations.of(context)!.enterNewLabel),
             ),
             actions: [
               TextButton(
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('Cancel')),
+                  child: Text(AppLocalizations.of(context)!.cancel)),
               TextButton(
                   onPressed: () {
                     String? dsName = DirectSelects.dsTypes[dsType];
@@ -212,7 +214,7 @@ class _DirectSelectsState extends State<DirectSelects> {
                         "/eos/newcmd", ["$dsName$objectNumber Label $text#"]);
                     Navigator.pop(context);
                   },
-                  child: const Text('OK')),
+                  child: Text(AppLocalizations.of(context)!.ok)),
             ],
           );
         });

@@ -47,7 +47,7 @@ class _ParameterSliderState extends State<ParameterSlider> {
 
     return Column(
       children: [
-        Text('${widget.attributes[1]}'),
+        Text(widget.attributes[1].toString()),
         IconButton(
           onPressed: () => updateValue(currentValue + 5),
           icon: const Icon(Icons.arrow_upward),

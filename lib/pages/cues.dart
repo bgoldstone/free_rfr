@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:free_rfr/configurations/context.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/shortcuts.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +12,7 @@ class Cues extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ctx = context.watch<FreeRFRContext>();
+    final l10n = AppLocalizations.of(context)!;
     final bool isPreviousCueAvailable = ctx.previousCue >= 0;
     final bool isNextCueAvailable = ctx.nextCue >= 0;
     final bool isCurrentCueAvailable = ctx.currentCue >= 0;
@@ -23,7 +25,7 @@ class Cues extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Center(
               child: Text(
-            'Cue List: ${ctx.currentCueList}',
+            l10n.cueList(ctx.currentCueList.toString()),
             style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
           )),
         ),
@@ -31,7 +33,7 @@ class Cues extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Card(
             child: ListTile(
-              title: const Text('Previous Cue'),
+              title: Text(l10n.previousCue),
               subtitle: Text(ctx.previousCueText),
               onLongPress: () => isPreviousCueAvailable
                   ? editCueLabel(context, ctx.previousCue)
@@ -44,8 +46,8 @@ class Cues extends StatelessWidget {
           child: Card(
             color: Theme.of(context).secondaryHeaderColor,
             child: ListTile(
-              title: const Text(
-                'Current Cue',
+              title: Text(
+                l10n.currentCue,
                 style: currentCueStyle,
               ),
               subtitle: Text(
@@ -62,7 +64,7 @@ class Cues extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Card(
             child: ListTile(
-              title: const Text('Next Cue'),
+              title: Text(l10n.nextCue),
               subtitle: Text(ctx.nextCueText),
               onLongPress: () => isNextCueAvailable
                   ? editCueLabel(context, ctx.nextCue)
@@ -81,7 +83,7 @@ class Cues extends StatelessWidget {
                   style: const ButtonStyle(
                       foregroundColor:
                           WidgetStatePropertyAll<Color>(Colors.red)),
-                  child: const Text('Stop/Back')),
+                  child: Text(l10n.stopBack)),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
@@ -91,7 +93,7 @@ class Cues extends StatelessWidget {
                   style: const ButtonStyle(
                       foregroundColor:
                           WidgetStatePropertyAll<Color>(Colors.green)),
-                  child: const Text('Go')),
+                  child: Text(l10n.go)),
             ),
           ],
         ),
@@ -112,20 +114,21 @@ class Cues extends StatelessWidget {
     await showDialog(
         context: context,
         builder: (context) {
+          final dialogL10n = AppLocalizations.of(context)!;
           return AlertDialog(
-            title: const Text('Modify Cue'),
+            title: Text(dialogL10n.modifyCue),
             content: TextField(
-                decoration: const InputDecoration(label: Text('New Label')),
+                decoration: InputDecoration(label: Text(dialogL10n.newLabel)),
                 onChanged: (newText) => text = newText),
             actions: <Widget>[
               TextButton(
-                child: const Text('Cancel'),
+                child: Text(dialogL10n.cancel),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
-                child: const Text('Ok'),
+                child: Text(dialogL10n.ok),
                 onPressed: () {
                   osc.setLabel(cueNumber, text);
                   Navigator.of(context).pop();

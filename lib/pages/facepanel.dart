@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/pages/facepanels/keypad.dart';
 import 'package:free_rfr/pages/facepanels/additional_keys.dart';
@@ -35,11 +36,16 @@ class _FacePanelState extends State<FacePanel> {
       bottomNavigationBar: BottomNavigationBar(
         selectedLabelStyle: labelStyle,
         unselectedLabelStyle: labelStyle,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.adjust), label: 'Targets'),
-          BottomNavigationBarItem(icon: Icon(Icons.keyboard), label: 'Keypad'),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.light_mode), label: 'Additional Keys'),
+              icon: const Icon(Icons.adjust),
+              label: AppLocalizations.of(context)!.targets),
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.keyboard),
+              label: AppLocalizations.of(context)!.keypad),
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.light_mode),
+              label: AppLocalizations.of(context)!.additionalKeys),
         ],
         onTap: (index) => setState(() {
           this.index = index;

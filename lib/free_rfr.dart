@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:free_rfr/configurations/context.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/pages/channel_check.dart';
 import 'package:free_rfr/pages/controls.dart';
@@ -103,6 +104,7 @@ class _FreeRFRState extends State<FreeRFR> {
   @override
   Widget build(BuildContext context) {
     final ctx = context.read<FreeRFRContext>();
+    final l10n = AppLocalizations.of(context)!;
     final labelStyle = bottomNavLabelStyle(context);
     return PopScope(
       onPopInvokedWithResult: (bool didPop, Object? result) async {
@@ -114,14 +116,14 @@ class _FreeRFRState extends State<FreeRFR> {
             key: const Key('CommandLineButton'),
             onPressed: () {
               AlertDialog alert = AlertDialog(
-                  title: const Text('Command Line'),
+                  title: Text(l10n.commandLine),
                   content: Text(ctx.commandLine),
                   actions: [
                     TextButton(
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: const Text('OK')),
+                        child: Text(l10n.ok)),
 
                     /// 4. Controls: a page with controls for selecting parameters, setting values,
                     ///    and setting cues.
@@ -156,31 +158,31 @@ class _FreeRFRState extends State<FreeRFR> {
             ? const CircularProgressIndicator()
             : IndexedStack(index: index, children: pages),
         bottomNavigationBar: BottomNavigationBar(
-          items: const [
+          items: [
             BottomNavigationBarItem(
-                icon: Icon(Icons.keyboard),
-                label: 'Facepanel',
-                tooltip: 'Facepanel'),
+                icon: const Icon(Icons.keyboard),
+                label: l10n.facepanel,
+                tooltip: l10n.facepanel),
             BottomNavigationBarItem(
-                icon: Icon(Symbols.instant_mix),
-                label: 'Faders',
-                tooltip: 'Faders'),
+                icon: const Icon(Symbols.instant_mix),
+                label: l10n.faders,
+                tooltip: l10n.faders),
             BottomNavigationBarItem(
-                icon: Icon(Icons.lightbulb),
-                label: 'Channel Check',
-                tooltip: 'Channel Check'),
+                icon: const Icon(Icons.lightbulb),
+                label: l10n.channelCheck,
+                tooltip: l10n.channelCheck),
             BottomNavigationBarItem(
-                icon: Icon(Icons.settings),
-                label: 'Controls',
-                tooltip: 'Controls'),
+                icon: const Icon(Icons.settings),
+                label: l10n.controls,
+                tooltip: l10n.controls),
             BottomNavigationBarItem(
-                icon: Icon(Symbols.play_pause),
-                label: 'Playback',
-                tooltip: 'Playback'),
+                icon: const Icon(Symbols.play_pause),
+                label: l10n.playback,
+                tooltip: l10n.playback),
             BottomNavigationBarItem(
-                icon: Icon(Symbols.grid_on),
-                label: 'Direct Selects',
-                tooltip: 'Direct Selects'),
+                icon: const Icon(Symbols.grid_on),
+                label: l10n.directSelects,
+                tooltip: l10n.directSelects),
           ],
           selectedLabelStyle: labelStyle,
           unselectedLabelStyle: labelStyle,
@@ -209,7 +211,7 @@ class _FreeRFRState extends State<FreeRFR> {
         // }));
       },
       icon: const Icon(Icons.dialpad_rounded),
-      tooltip: "Keypad",
+      tooltip: AppLocalizations.of(context)!.keypad,
     );
   }
 
@@ -224,25 +226,26 @@ class _FreeRFRState extends State<FreeRFR> {
         widget.osc.sendKey('clear_cmdline');
         ctx.commandLine = 'LIVE: ';
       },
-      tooltip: "Clear Command Line",
+      tooltip: AppLocalizations.of(context)!.clearCommandLine,
     );
   }
 
   IconButton shutdownMultiConsole(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return IconButton(
       onPressed: () => showDialog(
           context: context,
           builder: (context) {
+            final dialogL10n = AppLocalizations.of(context)!;
             return AlertDialog(
-              title: const Text('Shut Down Eos Console'),
-              content: const Text(
-                  'Are you sure you want to shut down your Eos Console?'),
+              title: Text(dialogL10n.shutDownEosConsole),
+              content: Text(dialogL10n.shutDownEosConsoleConfirm),
               actions: [
                 TextButton(
                     onPressed: (() {
                       Navigator.of(context).pop();
                     }),
-                    child: const Text('Cancel')),
+                    child: Text(dialogL10n.cancel)),
                 TextButton(
                     onPressed: () async {
                       await widget.osc.shutdownMultiConsole();
@@ -252,12 +255,12 @@ class _FreeRFRState extends State<FreeRFR> {
                         widget.setCurrentConnection(-1);
                       }
                     },
-                    child: const Text('OK')),
+                    child: Text(dialogL10n.ok)),
               ],
             );
           }),
       icon: const Icon(Icons.power_settings_new),
-      tooltip: 'Shut Down MultiConsole',
+      tooltip: l10n.shutDownMultiConsole,
     );
   }
 
@@ -273,14 +276,14 @@ class _FreeRFRState extends State<FreeRFR> {
                   key: const Key('CommandLineButton'),
                   onPressed: () {
                     AlertDialog alert = AlertDialog(
-                      title: const Text('Command Line'),
+                      title: Text(AppLocalizations.of(context)!.commandLine),
                       content: Text(ctx.commandLine),
                       actions: [
                         TextButton(
                             onPressed: () {
                               Navigator.pop(context);
                             },
-                            child: const Text('OK')),
+                            child: Text(AppLocalizations.of(context)!.ok)),
                       ],
                     );
                     showDialog(context: context, builder: (context) => alert);
