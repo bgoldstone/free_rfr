@@ -14,6 +14,7 @@ import 'package:free_rfr/pages/facepanels/faders.dart';
 import 'package:free_rfr/pages/facepanels/keypad.dart';
 import 'package:free_rfr/shortcuts.dart';
 import 'package:free_rfr/widgets/bottom_nav_label_style.dart';
+import 'package:free_rfr/widgets/responsive_font.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:provider/provider.dart';
@@ -143,7 +144,7 @@ class _FreeRFRState extends State<FreeRFR> {
                   color: ctx.commandLine.startsWith('BLIND')
                       ? Colors.blue
                       : Theme.of(context).primaryColor,
-                  fontSize: 15,
+                  fontSize: responsiveFontSize(context, 15),
                 ),
               ),
             ),
@@ -297,7 +298,7 @@ class _FreeRFRState extends State<FreeRFR> {
                         color: ctx.commandLine.startsWith('BLIND')
                             ? Colors.blue
                             : Theme.of(context).primaryColor,
-                        fontSize: 15,
+                        fontSize: responsiveFontSize(context, 15),
                       ),
                     ),
                   ),

@@ -45,7 +45,7 @@ void main() {
     expect(text.style?.color, Colors.yellow);
   });
 
-  testWidgets('Button scales long text to fit', (tester) async {
+  testWidgets('Button does not constrain label with FittedBox', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -62,11 +62,9 @@ void main() {
       ),
     );
 
-    final fittedBox = tester.widget<FittedBox>(find.byType(FittedBox));
-    expect(fittedBox.fit, BoxFit.contain);
+    expect(find.byType(FittedBox), findsNothing);
     final text = tester.widget<Text>(find.text('A very long button label'));
-    expect(text.maxLines, isNull);
-    expect(text.overflow, isNull);
+    expect(text.style?.fontSize, closeTo(16.0, 0.01));
   });
 
   testWidgets('Button uses minimal inner padding', (tester) async {
@@ -82,8 +80,65 @@ void main() {
 
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
     expect(button.style?.padding?.resolve(<WidgetState>{}),
-        const EdgeInsets.symmetric(horizontal: 4, vertical: 2));
+        const EdgeInsets.all(1));
     expect(button.style?.minimumSize?.resolve(<WidgetState>{}), Size.zero);
+    final outerPadding = tester.widget<Padding>(
+      find
+          .ancestor(
+            of: find.byType(ElevatedButton),
+            matching: find.byType(Padding),
+          )
+          .first,
+    );
+    expect(outerPadding.padding, const EdgeInsets.all(2));
+  });
+
+  testWidgets('Button scales label font with wide viewports', (tester) async {
+    final originalSize = tester.view.physicalSize;
+    final originalDevicePixelRatio = tester.view.devicePixelRatio;
+    addTearDown(() {
+      tester.view.physicalSize = originalSize;
+      tester.view.devicePixelRatio = originalDevicePixelRatio;
+    });
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Button('Scaled', () {}),
+        ),
+      ),
+    );
+
+    final text = tester.widget<Text>(find.text('Scaled'));
+    expect(text.style?.fontSize, closeTo(24.0, 0.01));
+  });
+
+  testWidgets('Button scales label font with narrow viewports', (tester) async {
+    final originalSize = tester.view.physicalSize;
+    final originalDevicePixelRatio = tester.view.devicePixelRatio;
+    addTearDown(() {
+      tester.view.physicalSize = originalSize;
+      tester.view.devicePixelRatio = originalDevicePixelRatio;
+    });
+    tester.view.physicalSize = const Size(600, 800);
+    tester.view.devicePixelRatio = 1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Button('Scaled', () {}),
+        ),
+      ),
+    );
+
+    final text = tester.widget<Text>(find.text('Scaled'));
+    expect(text.style?.fontSize, closeTo(12.0, 0.01));
   });
 
   testWidgets('Grid renders nothing when empty', (tester) async {

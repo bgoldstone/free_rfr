@@ -3,6 +3,7 @@ import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/shortcuts.dart';
+import 'package:free_rfr/widgets/responsive_font.dart';
 import 'package:provider/provider.dart';
 
 class Cues extends StatelessWidget {
@@ -26,7 +27,10 @@ class Cues extends StatelessWidget {
           child: Center(
               child: Text(
             l10n.cueList(ctx.currentCueList.toString()),
-            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: responsiveFontSize(context, 30),
+              fontWeight: FontWeight.bold,
+            ),
           )),
         ),
         Padding(

@@ -1,7 +1,8 @@
+import 'package:free_rfr/widgets/responsive_font.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Button extends StatelessWidget {
-  static const _innerPadding = EdgeInsets.symmetric(horizontal: 4, vertical: 2);
+  static const _innerPadding = EdgeInsets.all(1);
 
   final Function() onPressed;
   final String text;
@@ -21,10 +22,12 @@ class Button extends StatelessWidget {
     final labelStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
               color: color,
               fontWeight: FontWeight.bold,
+              fontSize: responsiveFontSize(context, 16),
             ) ??
         TextStyle(
           color: color,
           fontWeight: FontWeight.bold,
+          fontSize: responsiveFontSize(context, 16),
         );
     ButtonStyle buttonStyle = ElevatedButton.styleFrom(
       shape: RoundedRectangleBorder(
@@ -41,13 +44,10 @@ class Button extends StatelessWidget {
         onPressed: onPressed,
         onLongPress: onLongPress == null ? () {} : onLongPress,
         style: buttonStyle,
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: Text(
-            text,
-            style: labelStyle,
-            textAlign: TextAlign.center,
-          ),
+        child: Text(
+          text,
+          style: labelStyle,
+          textAlign: TextAlign.center,
         ),
       ),
     );
