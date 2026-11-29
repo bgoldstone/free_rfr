@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.4+4] - 2026-11-29
+
+### Added
+
+- Fastlane Android metadata for F-Droid, including summary, description, icon, screenshots, and changelog.
+
+### Changed
+
+- Bumped the app version to `1.0.4+4`.
+- Split Android APKs by ABI and override per-ABI version codes for F-Droid compatibility.
+
 ## [1.0.3+0] - 2026-11-22
 
 ### Changed
