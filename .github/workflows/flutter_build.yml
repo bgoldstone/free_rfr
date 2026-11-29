@@ -36,11 +36,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
         run: bash scripts/ci/read_app_version.sh
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: "temurin"
           java-version: "21"
@@ -48,7 +48,7 @@ jobs:
           cache-dependency-path: |
             android/**/*.gradle*
             pubspec.lock
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: "stable"
           flutter-version-file: .fvmrc
@@ -74,14 +74,14 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: bash scripts/ci/verify_android_artifacts.sh
       - name: Upload Android AAB
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-android-aab-${{ env.ANDROID_ARTIFACT_VERSION }}
           path: |
             build/app/outputs/bundle/release/
             build/app/outputs/bundle/debug/
       - name: Upload Android APK
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-android-apk-${{ env.ANDROID_ARTIFACT_VERSION }}
           path: build/app/outputs/flutter-apk/
@@ -104,11 +104,11 @@ jobs:
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
         run: bash scripts/ci/read_app_version.sh
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: "stable"
           flutter-version-file: .fvmrc
@@ -118,7 +118,7 @@ jobs:
           sudo apt-get update -y
           sudo apt-get install -y ninja-build libgtk-3-dev keybinder-3.0 ccache
       - name: Cache ccache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ github.workspace }}/.ccache
           key: ${{ runner.os }}-ccache-${{ hashFiles('pubspec.lock', 'linux/**') }}
@@ -139,13 +139,13 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: bash scripts/ci/sign_linux.sh
       - name: Upload Build Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-linux-${{ env.LINUX_ARTIFACT_VERSION }}
           path: build/linux/x64/${{ env.FLUTTER_BUILD_MODE }}/bundle
       - name: Upload Linux signature
         if: env.IS_RELEASE == 'true' && env.LINUX_SIGNING_READY == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-linux-signature-${{ env.LINUX_ARTIFACT_VERSION }}
           path: |
@@ -157,11 +157,11 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
         run: bash scripts/ci/read_app_version.sh
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: "stable"
           flutter-version-file: .fvmrc
@@ -178,7 +178,7 @@ jobs:
           ALLOW_SELF_SIGNED_SIGNATURES: ${{ env.ALLOW_SELF_SIGNED_SIGNATURES }}
         run: .\scripts\ci\sign_windows.ps1
       - name: Upload Build Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-windows-${{ env.WINDOWS_ARTIFACT_VERSION }}
           path: build/windows/x64/runner/${{ github.event_name == 'pull_request' && 'Debug' || 'Release' }}/
@@ -189,11 +189,11 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
         run: bash scripts/ci/read_app_version.sh
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: "stable"
           flutter-version-file: .fvmrc
@@ -206,7 +206,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cocoapods-
       - name: Cache Xcode DerivedData
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/Library/Developer/Xcode/DerivedData/Runner-*
           key: ${{ runner.os }}-xcode-derived-ios-${{ hashFiles('pubspec.lock', 'ios/**') }}
@@ -228,7 +228,7 @@ jobs:
           IOS_EXPORT_METHOD: ${{ secrets.IOS_EXPORT_METHOD || 'app-store' }}
         run: bash scripts/ci/export_ios_ipa.sh
       - name: Archive IPA
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-ios-${{ env.IOS_ARTIFACT_VERSION }}
           path: build/ios/ipa
@@ -239,11 +239,11 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
         run: bash scripts/ci/read_app_version.sh
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: "stable"
           flutter-version-file: .fvmrc
@@ -256,7 +256,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cocoapods-
       - name: Cache Xcode DerivedData
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/Library/Developer/Xcode/DerivedData/Runner-*
           key: ${{ runner.os }}-xcode-derived-macos-${{ hashFiles('pubspec.lock', 'macos/**') }}
@@ -273,7 +273,7 @@ jobs:
           MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
         run: bash scripts/ci/sign_macos_app.sh
       - name: Upload Build Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: free_rfr-macos-${{ env.MACOS_ARTIFACT_VERSION }}
           path: build/macos/Build/Products/${{ github.event_name == 'pull_request' && 'Debug' || 'Release' }}
