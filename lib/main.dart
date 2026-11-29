@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:free_rfr/configurations/scroll_behavior.dart';
 import 'package:free_rfr/free_rfr.dart';
+import 'package:free_rfr/l10n/app_localizations.dart';
 import 'package:free_rfr/objects/osc_control.dart';
 import 'package:free_rfr/pages/connections.dart';
 import 'package:free_rfr/widgets/error_dialog.dart';
@@ -124,7 +125,17 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       scrollBehavior: FreeRFRScrollBehavior(),
-      title: 'Free RFR',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: (locale, supportedLocales) {
+        for (final supportedLocale in supportedLocales) {
+          if (supportedLocale.languageCode == locale?.languageCode) {
+            return supportedLocale;
+          }
+        }
+        return const Locale('en');
+      },
       theme: ThemeData(
         primaryColor: primaryColor,
         useMaterial3: true,

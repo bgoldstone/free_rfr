@@ -12,6 +12,15 @@ Current Flutter Version: 3.50.1 (pinned in `pubspec.yaml`; CI reads `.fvmrc`)
 ## Releasing
 Release signing setup and the commands for creating required GitHub secrets are documented in [docs/release-signing.md](docs/release-signing.md).
 
+## Localization
+User-facing strings are localized with Flutter gen-l10n. Edit `lib/l10n/app_en.arb` (and `l10n.yaml` if needed), then regenerate with:
+
+```bash
+flutter gen-l10n
+```
+
+`flutter pub get` also regenerates localizations because `flutter: generate: true` is enabled. Commit the ARB changes and generated `lib/l10n/app_localizations*.dart` files together.
+
 ## Hot Keys
 Most of the hotkeys are mapped to eos hotkeys which are found [here](https://www.etcconnect.com/webdocs/Controls/EosFamilyOnlineHelp/en-us/Content/03_System_Basics/Keyboard_Shortcuts.htm).
 

@@ -15,4 +15,5 @@ Read only the relevant `context/*.md` file(s) before changing code, workflows, o
 - Commit or push only when explicitly requested.
 - Keep `CHANGELOG.md` updated in the same commit as user-visible changes; use the version heading from `pubspec.yaml` and do not create placeholder sections.
 - Do not read `CHANGELOG.md` unless explicitly asked; update it from the current task context without opening it.
+- Localize all user-presenting strings before committing; add them to ARB/l10n and use `AppLocalizations` (or the app's localization access pattern) instead of hard-coded UI text.
 - Never mix local-only workspace files into commits.
