@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:free_rfr/configurations/context.dart';
 import 'package:free_rfr/l10n/app_localizations.dart';
+import 'package:free_rfr/widgets/responsive_font.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -283,10 +284,12 @@ IconButton donateButton(BuildContext context) {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    const Text(
+                    Text(
                       "Like What I do? Please consider making a donation!",
-                      style:
-                          TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: responsiveFontSize(context, 15),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     IconButton(
                         icon: const FaIcon(FontAwesomeIcons.paypal),
