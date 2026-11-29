@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [1.0.4+5]
+## [1.0.5+5]
 
 - Scale font sizes with viewport width.
 
