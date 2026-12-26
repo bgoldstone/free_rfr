@@ -1,8 +1,8 @@
-# Release signing setup
+﻿# Release signing setup
 
 Release signing runs only for `v*` tags and manual `workflow_dispatch` runs. Pull requests and `main` builds stay unsigned.
 
-The workflow delegates work to these scripts in `scripts/ci`:
+The workflow delegates work to these Python scripts in `.github/scripts/ci` (shared helpers in `common.py`):
 
 | Script | Purpose | Inputs / outputs |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ The workflow delegates work to these scripts in `scripts/ci`:
 
 ## Artifact naming
 
-`scripts/ci/read_app_version.sh` reads the version from `pubspec.yaml` and sets `APP_VERSION` plus per-platform artifact tags. Release builds use the version alone, for example `free_rfr-windows-1.0.4+4`, even when a platform's signing secrets are missing. Non-release builds append `-snapshot`, for example `free_rfr-windows-1.0.4+4-snapshot`. The Linux GPG archive and signature use the Linux tag.
+`.github/scripts/ci/read_app_version.py` reads the version from `pubspec.yaml` and sets `APP_VERSION` plus per-platform artifact tags. Release builds use the version alone, for example `free_rfr-windows-1.0.4+4`, even when a platform's signing secrets are missing. Non-release builds append `-snapshot`, for example `free_rfr-windows-1.0.4+4-snapshot`. The Linux GPG archive and signature use the Linux tag.
 
 Tag builds upload the packaged build artifacts to the GitHub release for that tag. Missing secrets skip that platform's signing step but do not change the artifact tag.
 
@@ -124,7 +124,10 @@ Scripts read values from the environment. For example:
 $env:WINDOWS_PFX_BASE64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes('.\path\to\code-signing.pfx'))
 $env:WINDOWS_PFX_PASSWORD = Read-Host -MaskInput
 $env:ALLOW_SELF_SIGNED_SIGNATURES = 'true'
-.\scripts\ci\sign_windows.ps1
+python -m pip install cryptography
+python .github/scripts/ci/sign_windows.py
 ```
 
-Use `bash scripts/ci/<script>.sh` for the shell scripts on Linux or macOS.
+Use `python3 .github/scripts/ci/<script>.py` for the other scripts on Linux or macOS. `read_app_version.py` requires PyYAML (`pip install pyyaml`).
+
+

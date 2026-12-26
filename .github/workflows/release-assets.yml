@@ -1,4 +1,4 @@
-name: Release Assets
+﻿name: Release Assets
 
 on:
   workflow_call:
@@ -21,4 +21,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
-        run: bash scripts/ci/publish_release_assets.sh
+        run: python3 .github/scripts/ci/publish_release_assets.py
+
