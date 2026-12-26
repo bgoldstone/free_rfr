@@ -290,4 +290,22 @@ jobs:
     uses: ./.github/workflows/release-assets.yml
     secrets: inherit
 
+  bump-version-and-tag:
+    needs: [verify, build-android, build-linux, build-windows, build-ios, build-macos]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Bump version and tag release
+        env:
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: pip install pyyaml && python3 .github/scripts/ci/bump_version_and_tag.py
+
+
+
 
