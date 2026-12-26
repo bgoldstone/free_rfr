@@ -17,3 +17,4 @@ Read only the relevant `context/*.md` file(s) before changing code, workflows, o
 - Do not read `CHANGELOG.md` unless explicitly asked; update it from the current task context without opening it.
 - Localize all user-presenting strings before committing; add them to ARB/l10n and use `AppLocalizations` (or the app's localization access pattern) instead of hard-coded UI text.
 - Never mix local-only workspace files into commits.
+- Do not strip out or revert unrelated changed code; prompt the user if existing changes conflict with the task.
