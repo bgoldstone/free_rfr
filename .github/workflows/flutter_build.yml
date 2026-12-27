@@ -301,6 +301,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -310,6 +311,7 @@ jobs:
           GITHUB_REF: ${{ github.ref }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FLUTTER_BUILD_MODE: ${{ env.FLUTTER_BUILD_MODE }}
+          GH_TOKEN: ${{ github.token }}
         run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/bump_version_and_tag.py'
 
 
