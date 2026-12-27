@@ -300,11 +300,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - name: Bump version and tag release
+      - name: Bump version after successful build
         env:
           GITHUB_REF: ${{ github.ref }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FLUTTER_BUILD_MODE: ${{ env.FLUTTER_BUILD_MODE }}
         run: pip install pyyaml && python3 .github/scripts/ci/bump_version_and_tag.py
+
+
+
 
 
 

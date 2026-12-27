@@ -8,6 +8,8 @@ import os
 import subprocess
 from pathlib import Path
 
+from cryptography.hazmat.primitives.serialization import pkcs12
+
 from common import fail, get_logger, require_env, run
 
 logger = get_logger(__name__)
@@ -23,19 +25,7 @@ def find_signtool() -> Path:
 
 def load_pfx_thumbprint(pfx_path: Path, password: str) -> str:
     """Return the PFX certificate thumbprint using cryptography."""
-    try:
-        from cryptography.hazmat.primitives.serialization import pkcs12
-    except Exception as exc:  # pragma: no cover
-        fail(logger, f"cryptography is required to inspect the PFX: {exc}")
-        raise
-
-    try:
-        _key, cert, _additional = pkcs12.load_key_and_certificates(
-            pfx_path.read_bytes(), password.encode("utf-8")
-        )
-    except Exception as exc:
-        fail(logger, f"Failed to load PFX: {exc}")
-        raise
+    _key, cert, _additional = pkcs12.load_key_and_certificates(pfx_path.read_bytes(), password.encode("utf-8"))
     if cert is None:
         fail(logger, "PFX did not contain a certificate")
     return cert.fingerprint(cert.signature_hash_algorithm).hex().upper()

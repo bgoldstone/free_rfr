@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Bump pubspec version, commit, and create/push a tag after successful builds."""
+"""Bump pubspec version, commit, and optionally create/push a tag after successful builds."""
 
 from __future__ import annotations
 
@@ -27,10 +27,12 @@ def parse_version(version: str) -> tuple[int, int, int, int]:
     return int(major), int(minor), int(patch), int(build or "0")
 
 
-def bump_version(version: str) -> str:
-    """Increment patch and build numbers for a release tag."""
+def bump_version(version: str, *, tag_release: bool) -> str:
+    """Increment patch only when tagging; otherwise increment build only."""
     major, minor, patch, build = parse_version(version)
-    return f"{major}.{minor}.{patch + 1}+{build + 1}"
+    if tag_release:
+        return f"{major}.{minor}.{patch + 1}+{build + 1}"
+    return f"{major}.{minor}.{patch}+{build + 1}"
 
 
 def replace_version_line(content: str, new_version: str) -> str:
@@ -49,11 +51,17 @@ def git(*args: str, check: bool = True, capture: bool = False) -> subprocess.Com
 
 
 def main() -> None:
-    """Bump version in pubspec.yaml, commit it, and tag/push the release."""
+    """Bump version in pubspec.yaml, commit it, and optionally tag/push."""
     ref = os.environ.get("GITHUB_REF", "")
     event = os.environ.get("GITHUB_EVENT_NAME", "")
-    if ref != "refs/heads/main" or event != "push":
+    build_mode = os.environ.get("FLUTTER_BUILD_MODE", "").strip().lower()
+    tag_release = ref.startswith("refs/tags/v")
+
+    if event not in {"push"} or ref not in {"refs/heads/main"} and not tag_release:
         logger.info("Skipping version bump for ref=%s event=%s", ref, event)
+        return
+    if build_mode != "release":
+        logger.info("Skipping version bump for FLUTTER_BUILD_MODE=%s", build_mode)
         return
 
     pubspec = Path("pubspec.yaml")
@@ -66,10 +74,10 @@ def main() -> None:
     if not version:
         fail(logger, "Version was not found in pubspec.yaml")
 
-    new_version = bump_version(version)
+    new_version = bump_version(version, tag_release=tag_release)
     new_content = replace_version_line(content, new_version)
     pubspec.write_text(new_content, encoding="utf-8")
-    logger.info("Bumped pubspec version from %s to %s", version, new_version)
+    logger.info("Bumped pubspec version from %s to %s (tag_release=%s)", version, new_version, tag_release)
 
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
@@ -80,18 +88,19 @@ def main() -> None:
         logger.info("No version change to commit")
         return
 
-    tag = f"v{new_version}"
-    existing = git("ls-remote", "--tags", "origin", f"refs/tags/{tag}", capture=True)
-    if tag in (existing.stdout or ""):
-        logger.info("Tag %s already exists, skipping", tag)
+    git("commit", "-m", f"Bump version to {new_version} [skip ci]")
+
+    if tag_release:
+        # After a successful tagged release build, bump patch on main for next cycle.
+        git("push", "origin", "HEAD:refs/heads/main")
+        logger.info("Pushed patch bump to main")
         return
 
-    git("commit", "-m", f"Bump version to {new_version} [skip ci]")
-    git("tag", "-a", tag, "-m", tag)
+    # Main release build: bump build number only and push to main.
     git("push", "origin", "HEAD:main")
-    git("push", "origin", tag)
-    logger.info("Pushed commit and tag %s", tag)
+    logger.info("Pushed build bump to main")
 
 
 if __name__ == "__main__":
     main()
+
