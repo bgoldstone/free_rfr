@@ -3,67 +3,39 @@
 
 from __future__ import annotations
 
-import base64
 import os
-import secrets
-import subprocess
 from pathlib import Path
 
-from common import fail, get_logger, require_env, run
+from common import (
+    cleanup_apple_keychain,
+    fail,
+    get_logger,
+    import_apple_signing_certificate,
+    require_env,
+    require_runner_temp,
+    run,
+)
 
 logger = get_logger(__name__)
-
-
-def decode_base64(data: str) -> bytes:
-    """Decode base64-encoded secret material."""
-    return base64.b64decode(data)
 
 
 def main() -> None:
     """Import macOS signing cert, codesign the app, and verify identity/signature."""
     env = require_env(logger, "MACOS_CERTIFICATE_BASE64", "MACOS_CERTIFICATE_PASSWORD", "MACOS_SIGNING_IDENTITY")
     allow_self_signed = os.environ.get("ALLOW_SELF_SIGNED_SIGNATURES", "true").lower() == "true"
-    runner_temp = os.environ.get("RUNNER_TEMP")
-    if not runner_temp:
-        fail(logger, "RUNNER_TEMP is required")
+    runner_temp = require_runner_temp(logger)
 
-    keychain = Path(runner_temp) / "free-rfr-macos.keychain-db"
-    certificate = Path(runner_temp) / "macos-signing.p12"
-    keychain_password = secrets.token_hex(24)
+    keychain = runner_temp / "free-rfr-macos.keychain-db"
+    certificate = runner_temp / "macos-signing.p12"
 
     try:
-        certificate.write_bytes(decode_base64(env["MACOS_CERTIFICATE_BASE64"]))
-        run(logger, "security", "create-keychain", "-p", keychain_password, str(keychain))
-        run(logger, "security", "set-keychain-settings", "-lut", "21600", str(keychain))
-        run(logger, "security", "unlock-keychain", "-p", keychain_password, str(keychain))
-        run(
+        import_apple_signing_certificate(
             logger,
-            "security",
-            "import",
-            str(certificate),
-            "-k",
-            str(keychain),
-            "-P",
+            keychain,
+            certificate,
+            env["MACOS_CERTIFICATE_BASE64"],
             env["MACOS_CERTIFICATE_PASSWORD"],
-            "-T",
-            "/usr/bin/codesign",
         )
-        run(
-            logger,
-            "security",
-            "set-key-partition-list",
-            "-S",
-            "apple-tool:,apple:,codesign:",
-            "-s",
-            "-k",
-            keychain_password,
-            str(keychain),
-            capture=True,
-        )
-
-        existing = run(logger, "security", "list-keychains", "-d", "user", capture=True)
-        keychains = [k.strip().strip('"') for k in existing.stdout.replace("\n", " ").split() if k.strip()]
-        run(logger, "security", "list-keychains", "-d", "user", "-s", str(keychain), *keychains)
 
         apps = sorted(Path("build/macos/Build/Products/Release").glob("*.app"))
         if not apps:
@@ -88,9 +60,7 @@ def main() -> None:
             run(logger, "codesign", "--verify", "--deep", "--strict", "--verbose=2", str(app))
             logger.info("macOS app signature verified")
     finally:
-        subprocess.run(["security", "delete-keychain", str(keychain)], capture_output=True)
-        if certificate.exists():
-            certificate.unlink()
+        cleanup_apple_keychain(keychain, certificate)
 
 
 if __name__ == "__main__":
