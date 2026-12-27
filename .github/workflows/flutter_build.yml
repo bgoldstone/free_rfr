@@ -1,4 +1,4 @@
-# This workflow uses actions that are not certified by GitHub.
+﻿# This workflow uses actions that are not certified by GitHub.
 # They are provided by a third-party and are governed by
 # separate terms of service, privacy policy, and support
 # documentation.
@@ -14,6 +14,11 @@ env:
   WINDOWS_SIGNING_READY: ${{ secrets.WINDOWS_PFX_BASE64 != '' && secrets.WINDOWS_PFX_PASSWORD != '' }}
   IOS_SIGNING_READY: ${{ secrets.IOS_CERTIFICATE_BASE64 != '' && secrets.IOS_CERTIFICATE_PASSWORD != '' && secrets.IOS_PROVISIONING_PROFILE_BASE64 != '' && secrets.IOS_PROVISIONING_PROFILE_NAME != '' && secrets.IOS_TEAM_ID != '' }}
   MACOS_SIGNING_READY: ${{ secrets.MACOS_CERTIFICATE_BASE64 != '' && secrets.MACOS_CERTIFICATE_PASSWORD != '' && secrets.MACOS_SIGNING_IDENTITY != '' }}
+  ANDROID_ARTIFACT_VERSION: ""
+  LINUX_ARTIFACT_VERSION: ""
+  WINDOWS_ARTIFACT_VERSION: ""
+  IOS_ARTIFACT_VERSION: ""
+  MACOS_ARTIFACT_VERSION: ""
 
 on:
   push:
@@ -39,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
-        run: bash scripts/ci/read_app_version.sh
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/read_app_version.py'
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: "temurin"
@@ -62,7 +67,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: bash scripts/ci/prepare_android_signing.sh
+        run: python3 .github/scripts/ci/prepare_android_signing.py
       - run: flutter pub get --enforce-lockfile
       - run: flutter build appbundle --${{ env.FLUTTER_BUILD_MODE }}
       - run: flutter build apk --${{ env.FLUTTER_BUILD_MODE }}
@@ -72,7 +77,7 @@ jobs:
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: bash scripts/ci/verify_android_artifacts.sh
+        run: python3 .github/scripts/ci/verify_android_artifacts.py
       - name: Upload Android AAB
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -107,7 +112,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
-        run: bash scripts/ci/read_app_version.sh
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/read_app_version.py'
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: "stable"
@@ -137,7 +142,7 @@ jobs:
         env:
           GPG_PRIVATE_KEY_BASE64: ${{ secrets.GPG_PRIVATE_KEY_BASE64 }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-        run: bash scripts/ci/sign_linux.sh
+        run: python3 .github/scripts/ci/sign_linux.py
       - name: Upload Build Artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -160,7 +165,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
-        run: bash scripts/ci/read_app_version.sh
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/read_app_version.py'
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: "stable"
@@ -169,6 +174,10 @@ jobs:
           pub-cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter build windows --${{ env.FLUTTER_BUILD_MODE }}
+      - name: Install Windows signing dependencies
+        if: env.IS_RELEASE == 'true' && env.WINDOWS_SIGNING_READY == 'true'
+        shell: pwsh
+        run: 'python -m pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements-windows.txt'
       - name: Sign Windows binaries
         if: env.IS_RELEASE == 'true' && env.WINDOWS_SIGNING_READY == 'true'
         shell: pwsh
@@ -176,7 +185,7 @@ jobs:
           WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
           WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
           ALLOW_SELF_SIGNED_SIGNATURES: ${{ env.ALLOW_SELF_SIGNED_SIGNATURES }}
-        run: .\scripts\ci\sign_windows.ps1
+        run: python .github/scripts/ci/sign_windows.py
       - name: Upload Build Artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -192,7 +201,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
-        run: bash scripts/ci/read_app_version.sh
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/read_app_version.py'
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: "stable"
@@ -226,7 +235,7 @@ jobs:
           IOS_PROVISIONING_PROFILE_NAME: ${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}
           IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           IOS_EXPORT_METHOD: ${{ secrets.IOS_EXPORT_METHOD || 'app-store' }}
-        run: bash scripts/ci/export_ios_ipa.sh
+        run: python3 .github/scripts/ci/export_ios_ipa.py
       - name: Archive IPA
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -242,7 +251,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Read app version
         shell: bash
-        run: bash scripts/ci/read_app_version.sh
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/read_app_version.py'
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: "stable"
@@ -271,7 +280,7 @@ jobs:
           MACOS_CERTIFICATE_BASE64: ${{ secrets.MACOS_CERTIFICATE_BASE64 }}
           MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
           MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
-        run: bash scripts/ci/sign_macos_app.sh
+        run: python3 .github/scripts/ci/sign_macos_app.py
       - name: Upload Build Artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -285,3 +294,27 @@ jobs:
       contents: write
     uses: ./.github/workflows/release-assets.yml
     secrets: inherit
+
+  bump-version-and-tag:
+    needs: [verify, build-android, build-linux, build-windows, build-ios, build-macos]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Bump version after successful build
+        env:
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FLUTTER_BUILD_MODE: ${{ env.FLUTTER_BUILD_MODE }}
+        run: 'pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && python3 .github/scripts/ci/bump_version_and_tag.py'
+
+
+
+
+
+
+

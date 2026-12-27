@@ -26,3 +26,4 @@ doc/api/
 coverage/
 AGENTS.local.md
 docs/superpowers/
+__pycache__/
