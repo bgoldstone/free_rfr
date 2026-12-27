@@ -25,3 +25,14 @@ updates:
       - dependency-name: "hotkey_manager"
         update-types:
           - "version-update:semver-major"
+
+  - package-ecosystem: "pip"
+    directory: "/.github/scripts/ci"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      python-dependencies:
+        patterns:
+          - "*"
