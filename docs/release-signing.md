@@ -124,10 +124,10 @@ Scripts read values from the environment. For example:
 $env:WINDOWS_PFX_BASE64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes('.\path\to\code-signing.pfx'))
 $env:WINDOWS_PFX_PASSWORD = Read-Host -MaskInput
 $env:ALLOW_SELF_SIGNED_SIGNATURES = 'true'
-python -m pip install -r .github/scripts/ci/requirements-windows.txt
+python -m pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements-windows.txt
 python .github/scripts/ci/sign_windows.py
 ```
 
-Use `python3 .github/scripts/ci/<script>.py` for the other scripts on Linux or macOS. `read_app_version.py` requires PyYAML (`pip install -r .github/scripts/ci/requirements.txt`).
+Use `python3 .github/scripts/ci/<script>.py` for the other scripts on Linux or macOS. `read_app_version.py` requires PyYAML (`pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt`).
 
 
