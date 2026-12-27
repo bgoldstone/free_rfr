@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Bump pubspec version, commit, and optionally create/push a tag after successful builds."""
+"""Bump pubspec version, commit to a branch, and open a PR against main."""
 
 from __future__ import annotations
 
@@ -50,8 +50,13 @@ def git(*args: str, check: bool = True, capture: bool = False) -> subprocess.Com
     return run(logger, "git", *args, check=check, capture=capture)
 
 
+def gh(*args: str, check: bool = True, capture: bool = False) -> subprocess.CompletedProcess:
+    """Run a GitHub CLI command."""
+    return run(logger, "gh", *args, check=check, capture=capture)
+
+
 def main() -> None:
-    """Bump version in pubspec.yaml, commit it, and optionally tag/push."""
+    """Bump version in pubspec.yaml, commit to a branch, and open a PR."""
     ref = os.environ.get("GITHUB_REF", "")
     event = os.environ.get("GITHUB_EVENT_NAME", "")
     build_mode = os.environ.get("FLUTTER_BUILD_MODE", "").strip().lower()
@@ -88,19 +93,43 @@ def main() -> None:
         logger.info("No version change to commit")
         return
 
-    git("commit", "-m", f"Bump version to {new_version} [skip ci]")
+    bump_type = "patch" if tag_release else "build"
+    safe_branch_version = new_version.replace("+", "-")
+    branch_name = f"chore/bump-version-{safe_branch_version}"
+    commit_msg = f"Bump version to {new_version} [skip ci]"
 
-    if tag_release:
-        # After a successful tagged release build, bump patch on main for next cycle.
-        git("push", "origin", "HEAD:refs/heads/main")
-        logger.info("Pushed patch bump to main")
-        return
+    git("checkout", "-b", branch_name)
+    git("commit", "-m", commit_msg)
+    git("push", "-u", "origin", branch_name, "--force")
+    logger.info("Pushed %s bump to branch %s", bump_type, branch_name)
 
-    # Main release build: bump build number only and push to main.
-    git("push", "origin", "HEAD:main")
-    logger.info("Pushed build bump to main")
+    pr_title = f"chore: bump version to {new_version}"
+    pr_body = (
+        f"Automated {bump_type} version bump from `{version}` to `{new_version}`.\n\n"
+        "Includes `[skip ci]` in the commit message to prevent triggering a redundant release build upon merge."
+    )
+
+    gh(
+        "pr",
+        "create",
+        "--base",
+        "main",
+        "--head",
+        branch_name,
+        "--title",
+        pr_title,
+        "--body",
+        pr_body,
+    )
+    logger.info("Opened PR for %s", branch_name)
+
+    # Attempt to enable auto-merge (non-fatal if auto-merge is disabled or rules require human approval)
+    auto_merge = gh("pr", "merge", branch_name, "--auto", "--squash", "--delete-branch", check=False)
+    if auto_merge.returncode == 0:
+        logger.info("Enabled auto-merge for %s", branch_name)
+    else:
+        logger.warning("Could not enable auto-merge automatically; PR awaits manual review/merge.")
 
 
 if __name__ == "__main__":
     main()
-
