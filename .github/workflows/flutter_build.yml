@@ -195,7 +195,7 @@ jobs:
   build-apple:
     needs: verify
     if: github.event_name != 'pull_request'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
 
     steps:
