@@ -18,3 +18,4 @@ Read only the relevant `context/*.md` file(s) before changing code, workflows, o
 - Localize all user-presenting strings before committing; add them to ARB/l10n and use `AppLocalizations` (or the app's localization access pattern) instead of hard-coded UI text.
 - Never mix local-only workspace files into commits.
 - Do not strip out or revert unrelated changed code; prompt the user if existing changes conflict with the task.
+- Prefer targeted edits over rewriting whole files; preserve existing constants, regexes, and user-authored code verbatim when making other changes.
