@@ -192,10 +192,11 @@ jobs:
           name: free_rfr-windows-${{ env.WINDOWS_ARTIFACT_VERSION }}
           path: build/windows/x64/runner/${{ github.event_name == 'pull_request' && 'Debug' || 'Release' }}/
 
-  build-ios:
+  build-apple:
     needs: verify
     if: github.event_name != 'pull_request'
     runs-on: macos-15
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -214,13 +215,20 @@ jobs:
           key: ${{ runner.os }}-cocoapods-${{ hashFiles('ios/Podfile.lock') }}-${{ hashFiles('ios/Podfile') }}
           restore-keys: |
             ${{ runner.os }}-cocoapods-
-      - name: Cache Xcode DerivedData
+      - name: Cache Xcode DerivedData (iOS)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/Library/Developer/Xcode/DerivedData/Runner-*
           key: ${{ runner.os }}-xcode-derived-ios-${{ hashFiles('pubspec.lock', 'ios/**') }}
           restore-keys: |
             ${{ runner.os }}-xcode-derived-ios-
+      - name: Cache Xcode DerivedData (macOS)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData/Runner-*
+          key: ${{ runner.os }}-xcode-derived-macos-${{ hashFiles('pubspec.lock', 'macos/**') }}
+          restore-keys: |
+            ${{ runner.os }}-xcode-derived-macos-
       - run: flutter pub get --enforce-lockfile
       - name: Build unsigned IPA
         if: env.IS_RELEASE != 'true' || env.IOS_SIGNING_READY != 'true'
@@ -241,37 +249,6 @@ jobs:
         with:
           name: free_rfr-ios-${{ env.IOS_ARTIFACT_VERSION }}
           path: build/ios/ipa
-
-  build-macos:
-    needs: verify
-    if: github.event_name != 'pull_request'
-    runs-on: macos-15
-
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Read app version
-        shell: bash
-        run: 'python3 -m venv .venv && .venv/bin/pip install --only-binary :all: --require-hashes -r .github/scripts/ci/requirements.txt && .venv/bin/python .github/scripts/ci/read_app_version.py'
-      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: "stable"
-          flutter-version-file: .fvmrc
-          cache: true
-          pub-cache: true
-      - uses: actions/cache@v6
-        with:
-          path: ~/Library/Caches/CocoaPods
-          key: ${{ runner.os }}-cocoapods-${{ hashFiles('ios/Podfile.lock') }}-${{ hashFiles('ios/Podfile') }}
-          restore-keys: |
-            ${{ runner.os }}-cocoapods-
-      - name: Cache Xcode DerivedData
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/Library/Developer/Xcode/DerivedData/Runner-*
-          key: ${{ runner.os }}-xcode-derived-macos-${{ hashFiles('pubspec.lock', 'macos/**') }}
-          restore-keys: |
-            ${{ runner.os }}-xcode-derived-macos-
-      - run: flutter pub get --enforce-lockfile
       - run: flutter build macos --${{ env.FLUTTER_BUILD_MODE }}
       - name: Sign macOS app
         if: env.IS_RELEASE == 'true' && env.MACOS_SIGNING_READY == 'true'
@@ -288,7 +265,7 @@ jobs:
           path: build/macos/Build/Products/${{ github.event_name == 'pull_request' && 'Debug' || 'Release' }}
 
   release-assets:
-    needs: [verify, build-android, build-linux, build-windows, build-ios, build-macos]
+    needs: [verify, build-android, build-linux, build-windows, build-apple]
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write
@@ -296,7 +273,7 @@ jobs:
     secrets: inherit
 
   bump-version-and-tag:
-    needs: [verify, build-android, build-linux, build-windows, build-ios, build-macos]
+    needs: [verify, build-android, build-linux, build-windows, build-apple]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     permissions:
